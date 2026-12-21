@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+
+    <title>Video Editing — FOUR.</title>
+
+    <link href="style.css" rel="stylesheet"/>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation menu -->
+
+    <header>
+
+        <a class="logo" href="index.html">
+            FOUR<span>.</span>
+        </a>
+
+        <nav>
+            <a href="image.html">Image Editing</a>
+            <a href="video.html">Video Editing</a>
+            <a href="audio.html">Audio Editing</a>
+            <a href="3d.html">3D Graphics</a>
+            <a href="team.html">Team</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main page content -->
+
+    <main>
+
+        <section class="subhero" style="--accent:#c9f36b">
+
+            <p class="eyebrow">DISCIPLINE / 02</p>
+
+            <h1>Video Editing<span>.</span></h1>
+
+            <p>Moving pictures — selected student projects.</p>
+
+        </section>
+
+
+        <!-- PROJECT 01 -->
+
+        <article class="project">
+
+            <div class="media">
+
+                <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    src="assets/нурайым0.mp4">
+                </video>
+
+            </div>
+
+            <div class="details">
+
+                <small>DEMO / REPLACE BEFORE SUBMISSION</small>
+
+                <h2>Project 01</h2>
+
+                <dl>
+
+                    <dt>Concept / purpose</dt>
+                    <dd>Replace with the actual project concept.</dd>
+
+                    <dt>Tools and techniques</dt>
+                    <dd>List software and techniques used.</dd>
+
+                    <dt>Work performed</dt>
+                    <dd>Describe the specific editing or production steps.</dd>
+
+                    <dt>Author and contributions</dt>
+                    <dd>Student 2 — replace with full name and actual responsibilities.</dd>
+
+                </dl>
+
+            </div>
+
+        </article>
+
+
+        <!-- PROJECTS 02–12 -->
+
+        <div id="videoProjects"></div>
+
+
+        <!-- BACK BUTTON -->
+
+        <a class="pill" href="index.html">
+            ← All disciplines
+        </a>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <a href="index.html">FOUR.</a>
+
+        <span>MMS102 / Multimedia Portfolio / 2026</span>
+
+    </footer>
+
+
+    <!-- ADDITIONAL VIDEO PROJECTS -->
+
+    <script>
+
+        const projects = [
+
+            // PROJECT 02
+
+            {
+                number: "02",
+                file: "video2.mp4",
+                title: "Glitch Effect",
+
+                concept: "To create a digital glitch effect and demonstrate visual distortion.",
+
+                tools: "RGB separation, digital distortion, color adjustment, and visual effects.",
+
+                work: "Added glitch effects, separated color channels, and created digital distortions to produce a dynamic visual style.",
+
+                author: "Zarina Mairambekova — Video presentation and web integration."
+            },
+
+
+            // PROJECT 03
+
+            {
+                number: "03",
+                file: "video3.mp4",
+                title: "Motion Graphics",
+
+                concept: "To create a dynamic animation using simple geometric shapes and smooth movements.",
+
+                tools: "Motion graphics, rotation, scaling, and digital animation.",
+
+                work: "Animated geometric shapes, adjusted their movement and rotation, and combined different visual elements into one video.",
+
+                author: "Zarina Mairambekova — Motion graphics presentation and web integration."
+            },
+
+
+            // PROJECT 04
+
+            {
+                number: "04",
+                file: "video4-1.mp4"
+            },
+
+
+            // PROJECT 05
+
+            {
+                number: "05",
+                file: "video4.mp4",
+                title: "Cinematic Effects",
+
+                concept: "To create a cinematic atmosphere using lighting, movement, and visual effects.",
+
+                tools: "Parallax effect, lighting effects, film grain, and digital animation.",
+
+                work: "Combined moving visual layers, lighting effects, and film grain to create a cinematic video.",
+
+                author: "Zarina Mairambekova — Video presentation and web integration."
+            },
+
+
+            // PROJECT 06
+
+            { number: "06", file: "video6.mp4" },
+
+
+            // PROJECT 07
+
+            { number: "07", file: "video7.mp4" },
+
+
+            // PROJECT 08
+
+            { number: "08", file: "video8.mp4" },
+
+
+            // PROJECT 09
+
+            { number: "09", file: "video9.mp4" },
+
+
+            // PROJECT 10
+
+            { number: "10", file: "video10.mp4" },
+
+
+            // PROJECT 11
+
+            { number: "11", file: "video11.mp4" },
+
+
+            // PROJECT 12
+
+            { number: "12", file: "video12.mp4" }
+
+        ];
+
+
+        const container = document.getElementById("videoProjects");
+
+
+        projects.forEach(project => {
+
+            container.innerHTML += `
+
+                <article class="project">
+
+                    <div class="media">
+
+                        <video
+                            controls
+                            playsinline
+                            preload="metadata"
+                            src="assets/${project.file}">
+                        </video>
+
+                    </div>
+
+                    <div class="details">
+
+                        <small>VIDEO EDITING / PROJECT</small>
+
+                        <h2>
+                            Project ${project.number}${project.title ? " — " + project.title : ""}
+                        </h2>
+
+                        <dl>
+
+                            <dt>Concept / purpose</dt>
+                            <dd>
+                                ${project.concept || "Replace with the actual project concept."}
+                            </dd>
+
+                            <dt>Tools and techniques</dt>
+                            <dd>
+                                ${project.tools || "List software and techniques used."}
+                            </dd>
+
+                            <dt>Work performed</dt>
+                            <dd>
+                                ${project.work || "Describe the specific editing or production steps."}
+                            </dd>
+
+                            <dt>Author and contributions</dt>
+                            <dd>
+                                ${project.author || "Student 2 — Video editing."}
+                            </dd>
+
+                        </dl>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        });
+
+    </script>
+
+</body>
+
+</html>

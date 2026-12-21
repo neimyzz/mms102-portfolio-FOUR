@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+
+    <title>Audio Editing — FOUR.</title>
+
+    <link href="style.css" rel="stylesheet"/>
+    <script defer src="script.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation menu -->
+
+    <header>
+
+        <a class="logo" href="index.html">
+            FOUR<span>.</span>
+        </a>
+
+        <nav>
+            <a href="image.html">Image Editing</a>
+            <a href="video.html">Video Editing</a>
+            <a href="audio.html">Audio Editing</a>
+            <a href="3d.html">3D Graphics</a>
+            <a href="team.html">Team</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main page content -->
+
+    <main>
+
+        <section class="subhero" style="--accent:#ffc77d">
+
+            <p class="eyebrow">
+                DISCIPLINE / 03
+            </p>
+
+            <h1>
+                Audio Editing<span>.</span>
+            </h1>
+
+            <p>
+                Sound in motion — selected student projects.
+            </p>
+
+        </section>
+
+
+        <!-- AUDIO PROJECTS 01–12 -->
+
+        <div id="audioProjects"></div>
+
+
+        <!-- BACK BUTTON -->
+
+        <a class="pill" href="index.html">
+            ← All disciplines
+        </a>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <a href="index.html">FOUR.</a>
+
+        <span>MMS102 / Multimedia Portfolio / 2026</span>
+
+    </footer>
+
+
+    <!-- AUDIO PROJECTS -->
+
+    <script>
+
+        const audioProjects = [
+
+           
+{
+    number: "01",
+    file: "audio1.wav",
+    title: "Foley Sound Effects",
+    concept: "To recreate everyday sounds.",
+    tools: "Sound layering, mixing and echo effects.",
+    work: "Combined footsteps and door sounds with echo.",
+    author: "Zarina Mairambekova — Sound design."
+},
+
+{
+    number: "02",
+    file: "audio2.wav",
+    title: "Nature Soundscape",
+    concept: "To create a relaxing natural atmosphere.",
+    tools: "Audio mixing, layering and volume control.",
+    work: "Combined rain, bird sounds and background ambience.",
+    author: "Zarina Mairambekova — Audio editing."
+},
+
+{
+    number: "03",
+    file: "audio3.wav",
+    title: "Beat and Rhythm",
+    concept: "To create a rhythmic audio track.",
+    tools: "Beat sequencing, bass and sound mixing.",
+    work: "Combined drum sounds and bass into one rhythm.",
+    author: "Zarina Mairambekova — Audio production."
+},
+
+
+            { number: "04", file: "audio4.wav" },
+
+            { number: "05", file: "audio5.wav" },
+
+            { number: "06", file: "audio6.wav" },
+
+            { number: "07", file: "audio7.wav" },
+
+            { number: "08", file: "audio8.wav" },
+
+            { number: "09", file: "audio9.wav" },
+
+            { number: "10", file: "audio10.wav" },
+
+            { number: "11", file: "audio11.wav" },
+
+            { number: "12", file: "audio12.wav" }
+
+        ];
+
+
+        const container = document.getElementById("audioProjects");
+
+
+        audioProjects.forEach(project => {
+
+            container.innerHTML += `
+
+                <article class="project">
+
+                    <div class="media">
+
+                        <canvas
+                            aria-label="Audio waveform"
+                            class="audio-wave"
+                            id="wave${project.number}"
+                            width="800"
+                            height="220">
+                        </canvas>
+
+                        <audio
+    controls
+    preload="metadata"
+    id="audio${project.number}"
+    src="assets/${project.file}"
+    style="
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 100%;
+        height: 54px !important;
+        margin-top: 15px;
+    ">
+</audio>
+
+                    </div>
+
+                    <div class="details">
+
+                        <small>AUDIO EDITING / PROJECT</small>
+
+                        
+<h2>Project ${project.number}${project.title ? " — " + project.title : ""}</h2>
+
+<dl>
+    <dt>Concept / purpose</dt>
+    <dd>${project.concept || "Project concept."}</dd>
+
+    <dt>Tools and techniques</dt>
+    <dd>${project.tools || "Audio editing techniques."}</dd>
+
+    <dt>Work performed</dt>
+    <dd>${project.work || "Editing process."}</dd>
+
+    <dt>Author and contributions</dt>
+    <dd>${project.author || "Student 3 — Audio editing."}</dd>
+</dl>
+
+
+                    </div>
+
+                </article>
+
+            `;
+
+        });
+
+
+        // AUDIO WAVEFORM
+
+        let audioContext;
+
+
+        audioProjects.forEach(project => {
+
+            const audio = document.getElementById(
+                "audio" + project.number
+            );
+
+            const canvas = document.getElementById(
+                "wave" + project.number
+            );
+
+            const ctx = canvas.getContext("2d");
+
+
+            let analyser;
+            let source;
+            let animation;
+
+
+            // Draw the initial orange line
+
+            function drawLine() {
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                ctx.strokeStyle = "#ffc77d";
+                ctx.lineWidth = 3;
+
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height / 2);
+                ctx.lineTo(canvas.width, canvas.height / 2);
+                ctx.stroke();
+
+            }
+
+            drawLine();
+
+
+            // Start waveform when audio plays
+
+            audio.addEventListener("play", async function () {
+
+                // Pause other audio projects
+
+                document.querySelectorAll("audio").forEach(other => {
+
+                    if (other !== audio) {
+                        other.pause();
+                    }
+
+                });
+
+
+                if (!audioContext) {
+
+                    audioContext = new AudioContext();
+
+                }
+
+                await audioContext.resume();
+
+
+                if (!source) {
+
+                    analyser = audioContext.createAnalyser();
+
+                    analyser.fftSize = 2048;
+
+                    source = audioContext.createMediaElementSource(audio);
+
+                    source.connect(analyser);
+
+                    analyser.connect(audioContext.destination);
+
+                }
+
+
+                cancelAnimationFrame(animation);
+
+
+                const data = new Uint8Array(analyser.fftSize);
+
+
+                function drawWave() {
+
+                    if (audio.paused || audio.ended) {
+                        drawLine();
+                        return;
+                    }
+
+                    animation = requestAnimationFrame(drawWave);
+
+                    analyser.getByteTimeDomainData(data);
+
+                    ctx.clearRect(
+                        0, 0, canvas.width, canvas.height
+                    );
+
+                    ctx.strokeStyle = "#ffc77d";
+                    ctx.lineWidth = 3;
+
+                    ctx.beginPath();
+
+
+                    const step = canvas.width / (data.length - 1);
+
+
+                    for (let i = 0; i < data.length; i++) {
+
+                        const x = i * step;
+
+                        const y = (data[i] / 128)
+                            * canvas.height / 2;
+
+
+                        if (i === 0) {
+
+                            ctx.moveTo(x, y);
+
+                        } else {
+
+                            ctx.lineTo(x, y);
+
+                        }
+
+                    }
+
+                    ctx.stroke();
+
+                }
+
+                drawWave();
+
+            });
+
+
+            // Stop waveform when audio stops
+
+            audio.addEventListener("pause", function () {
+
+                cancelAnimationFrame(animation);
+
+                drawLine();
+
+            });
+
+
+            audio.addEventListener("ended", function () {
+
+                cancelAnimationFrame(animation);
+
+                drawLine();
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
