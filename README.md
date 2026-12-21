@@ -1,17 +1,29 @@
 # FOUR. — MMS102 Multimedia Portfolio
-Starter template, not a finished submission. All sample media are generated demonstrations, not student work.
 
-## Launch
-Open folder in VS Code, then run `python3 -m http.server 8000` in the terminal. Visit http://localhost:8000. Or open index.html directly.
+An interactive multi-page multimedia portfolio showcasing our team's work in Image Editing, Video Editing, Audio Editing, and 3D Graphics for MMS102.
 
-## Students
-Replace Student 1–4 with full names and GitHub usernames.
+## Team Members
+- **Zarina Mairambekova** — GitHub: `@Zarina3112`
+- **Kairatkhankyzy Nazar** — GitHub: `@neimyzz`
+- **Begassilova Arna** — GitHub: `@alkaliiiii`
+- **Kausar [Last Name]** — GitHub: `@kaussar1111`
 
-## Implementation
-HTML, CSS, vanilla JavaScript. No external dependencies. CSS hover transitions respect reduced motion. Canvas 2D draws a live audio waveform using Web Audio and a projected demo cube with rotation and zoom. Replace the cube with your actual model using a suitable 3D viewer (e.g. Three.js GLTFLoader) and include its dependencies and assets. Replace sample images/video/audio and all project descriptions with actual work; duplicate project articles for additional works. Add actual source credits and contributors.
+## Launch Instructions
+1. Download or clone this repository (if using Git LFS for large media files, run `git lfs pull` after cloning).
+2. Open the project folder in VS Code.
+3. Run `python3 -m http.server 8000` in the terminal (or click **Go Live** using the VS Code Live Server extension) and open `http://localhost:8000` in your browser.
 
-## Git
-Create one public repository; each student uses their own Git identity and commits actual changes throughout development. Push final default branch, record commit hash, and archive the matching files. Use Git LFS if needed. Do not fabricate history.
+## Libraries & Dependencies
+- Built with HTML, CSS, and vanilla JavaScript.
+- [Add any external libraries used, e.g., Three.js (`GLTFLoader`), Google Fonts, or write "No external dependencies."]
 
-## Testing
-Check navigation, media playback, fullscreen, image dialog, keyboard and touch interactions, responsive layouts, and actual model textures before submission.
+## Website Animations & Interactivity
+- **UI Animations:** Smooth CSS hover/focus transitions on navigation links, buttons, and project cards with consistent timing and easing; respects `@media (prefers-reduced-motion: reduce)`.
+- **Canvas 2D Feature:** Live audio waveform visualization using the Web Audio API (and interactive 3D Viewer with rotation and zoom).
+- **Responsible Contributors:** Begassilova Arna (CSS styling, UI animations & reduced-motion), Kausar (JavaScript, Canvas 2D & 3D Viewer).
+
+## Source Credits
+- [List any external fonts, textures, sound effects, or music tracks used, or write "All media created by the team."]
+
+## Contribution Report
+See `CONTRIBUTION_REPORT.csv` and the **Team** page (`team.html`) for the full breakdown of individual and shared responsibilities.
