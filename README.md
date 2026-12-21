@@ -28,4 +28,4 @@ An interactive multi-page multimedia portfolio showcasing our team's work in Ima
 - All portfolio images, edited videos, audio tracks, and 3D models were created and edited by the team (Zarina Mairambekova, Kairatkhankyzy Nazar, Begassilova Arna, and Kausar).
 
 ## Contribution Report
-See `CONTRIBUTION_REPORT.csv` and the **Team** page (`team.html`) for the full breakdown of individual and shared responsibilities.
+See `contributions_report.csv` and the **Team** page (`team.html`) for the full breakdown of individual and shared responsibilities.
