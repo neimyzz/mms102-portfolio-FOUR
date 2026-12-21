@@ -290,7 +290,7 @@ dialog {
     padding: 12px;
 }
 
-dialog: :backdrop {
+dialog::backdrop {
     background: #000d;
 }
 
@@ -316,7 +316,7 @@ dialog img {
     min-height: 220px;
 }
 
-a: focus-visible,button:focus-visible,canvas:focus-visible {
+a:focus-visible,button:focus-visible,canvas:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 4px;
 }
@@ -347,7 +347,7 @@ a: focus-visible,button:focus-visible,canvas:focus-visible {
 }
 
 @media(prefers-reduced-motion:reduce) {
-    * {
+* {
         scroll-behavior: auto!important;
         transition: none!important;
     }
