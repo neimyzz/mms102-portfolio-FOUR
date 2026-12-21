@@ -14,8 +14,9 @@ An interactive multi-page multimedia portfolio showcasing our team's work in Ima
 3. Run `python3 -m http.server 8000` in the terminal (or click **Go Live** using the VS Code Live Server extension) and open `http://localhost:8000` in your browser.
 
 ## Libraries & Dependencies
-- Built with HTML, CSS, and vanilla JavaScript.
-- [Add any external libraries used, e.g., Three.js (`GLTFLoader`), Google Fonts, or write "No external dependencies."]
+- **`@google/model-viewer` v4.0.0** (loaded via Google CDN in `3d.html`: `https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js`) — used to display interactive 3D `.glb` models with orbit, auto-rotate, and zoom controls.
+- **Web Audio API & HTML5 Canvas 2D** (built-in browser APIs) — used for live audio waveform visualization in `audio.html` and interactive 3D projection fallback in `script.js`.
+- Built with HTML, CSS, and vanilla JavaScript. No other external frameworks or dependencies.
 
 ## Website Animations & Interactivity
 - **UI Animations:** Smooth CSS hover/focus transitions on navigation links, buttons, and project cards with consistent timing and easing; respects `@media (prefers-reduced-motion: reduce)`.
@@ -23,7 +24,8 @@ An interactive multi-page multimedia portfolio showcasing our team's work in Ima
 - **Responsible Contributors:** Begassilova Arna (CSS styling, UI animations & reduced-motion), Kausar (JavaScript, Canvas 2D & 3D Viewer).
 
 ## Source Credits
-- [List any external fonts, textures, sound effects, or music tracks used, or write "All media created by the team."]
+- 3D viewer component provided by Google `@google/model-viewer` (`modelviewer.dev`).
+- All portfolio images, edited videos, audio tracks, and 3D models were created and edited by the team (Zarina Mairambekova, Kairatkhankyzy Nazar, Begassilova Arna, and Kausar).
 
 ## Contribution Report
 See `CONTRIBUTION_REPORT.csv` and the **Team** page (`team.html`) for the full breakdown of individual and shared responsibilities.
