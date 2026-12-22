@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -136,8 +135,7 @@
                     <button onclick="zoomModel('snowman', 0.8)">
                         Zoom +
                     </button>
-
-                    <button onclick="zoomModel('snowman', 1.2)">
+<button onclick="zoomModel('snowman', 1.2)">
                         Zoom −
                     </button>
 
@@ -291,16 +289,15 @@
         <dl>
 
             <dt>Concept / purpose</dt>
-            <dd>Creating a 3D project using Blender.</dd>
+            <dd>A 3D model of a mars tower.</dd>
 
             <dt>Tools and techniques</dt>
-            <dd>Blender, 3D modeling and materials.</dd>
-
-            <dt>Work performed</dt>
-            <dd>Object modeling and scene composition.</dd>
+            <dd>Blender</dd>
+<dt>Work performed</dt>
+            <dd>Object modeling (beginner-to-intermediate hard-surface modeling, primitive assembly, extrusion, scaling/rotation, and solid material coloring).</dd>
 
             <dt>Author and contributions</dt>
-            <dd>Student 4 — 3D modeling and design.</dd>
+            <dd>Begassilova Arna - 3D modeling and design.</dd>
 
         </dl>
 
@@ -384,7 +381,7 @@
 
         <model-viewer
             id="project6"
-            src="rocket.glb"
+            src="home.glb"
             camera-controls
             auto-rotate
             autoplay
@@ -422,6 +419,23 @@
 
         <small>3D MODELING / BLENDER</small>
 
+ <h2>Project 06</h2>
+
+        <dl>
+
+            <dt>Concept / purpose</dt>
+            <dd>3D model of a home.</dd>
+
+            <dt>Tools and techniques</dt>
+            <dd>Blender</dd>
+
+            <dt>Work performed</dt>
+            <dd> Beginner-to-intermediate hard-surface modeling, primitive assembly, extrusion, scaling/rotation, and solid material coloring.</dd>
+
+            <dt>Author and contributions</dt>
+            <dd>Begassilova Arna - 3D modeling.</dd>
+
+        </dl>
 
 
 
@@ -455,8 +469,7 @@
         <!-- PROJECT 03 BUTTONS -->
 
         <div class="controls">
-
-            <button onclick="rotateModel('project7', -30)">
+<button onclick="rotateModel('project7', -30)">
                 Rotate left
             </button>
 
@@ -622,8 +635,7 @@
         <h2>Project 09</h2>
 
         <dl>
-
-            <dt>Concept / purpose</dt>
+<dt>Concept / purpose</dt>
             <dd>The purpose of this project was to create
                 a cute and realistic 3D fox model using Blender.
                 This project helped me develop my 3D modeling
@@ -643,7 +655,7 @@
                 more attractive and complete.</dd>
 
             <dt>Author and contributions</dt>
-            <dd>Seitkan Kaussar —  3D modeling, character design,
+            <dd>Student 4 —  3D modeling, character design,
                 material creation, and scene composition.</dd>
 
         </dl>
@@ -722,7 +734,7 @@
                 character a cute and recognizable appearance.</dd>
 
             <dt>Author and contributions</dt>
-            <dd>Seitkan Kaussar— 3D modeling, character creation,
+            <dd>Student 4 — 3D modeling, character creation,
                 material design, and visual composition.</dd>
 
         </dl>
@@ -763,8 +775,7 @@
             <button onclick="zoomModel('project11', 0.8)">
                 Zoom +
             </button>
-
-            <button onclick="zoomModel('project11', 1.2)">
+<button onclick="zoomModel('project11', 1.2)">
                 Zoom −
             </button>
 
@@ -803,7 +814,7 @@
                 to give the character a soft and friendly look.</dd>
 
             <dt>Author and contributions</dt>
-            <dd>Seitkan Kaussar —  3D character modeling,
+            <dd>Student 4 —  3D character modeling,
                 material design, and scene composition.</dd>
 
         </dl>
@@ -820,7 +831,7 @@
 
         <model-viewer
             id="project12"
-            src="house.glb"
+            src="tree.glb"
             camera-controls
             auto-rotate
             autoplay
@@ -863,16 +874,16 @@
         <dl>
 
             <dt>Concept / purpose</dt>
-            <dd>Creating a 3D model using Blender.</dd>
+            <dd>Creating a 3D model of a tree using Blender.</dd>
 
             <dt>Tools and techniques</dt>
-            <dd>Blender, modeling and materials.</dd>
+            <dd>Blender</dd>
 
             <dt>Work performed</dt>
             <dd>Object modeling and scene composition.</dd>
 
             <dt>Author and contributions</dt>
-            <dd>Student 4 — 3D modeling and design.</dd>
+            <dd>Begassilova Arna - 3D modeling and design.</dd>
 
         </dl>
 
@@ -904,7 +915,7 @@
 
             const model = document.getElementById(id);
 
-            if (!model || !model.loaded) return;
+            if (!model  !model.loaded) return;
 
             const orbit = model.getCameraOrbit();
 
@@ -924,16 +935,15 @@
 
             const model = document.getElementById(id);
 
-            if (!model || !model.loaded) return;
+            if (!model  !model.loaded) return;
 
             const orbit = model.getCameraOrbit();
 
             const distance = orbit.radius * scale;
 
             model.cameraOrbit =
-                `${orbit.theta}rad ${orbit.phi}rad ${distance}m`;
-
-            model.jumpCameraToGoal();
+                ${orbit.theta}rad ${orbit.phi}rad ${distance}m;
+model.jumpCameraToGoal();
         }
 
     </script>
