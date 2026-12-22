@@ -187,7 +187,7 @@
     controls
     preload="metadata"
     id="audio${project.number}"
-    src="assets/${project.file}"
+    src="${project.file}"
     style="
         display: block !important;
         visibility: visible !important;
@@ -346,7 +346,7 @@
 
                         const x = i * step;
 
-                        const y = (data[i] / 128)
+                        const y = (data[i] / 128.0)
                             * (canvas.height / 2);
 
 
